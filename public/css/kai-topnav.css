@@ -1,0 +1,377 @@
+/* Shared shell for authenticated KAI Operasional pages, adapted from gfi-hris AdminLTE top-nav */
+:root {
+    --kai-navy: #0b2e6f;
+    --kai-navy-dark: #071f4d;
+    --kai-orange: #f37021;
+    --kai-orange-hover: #d95c14;
+    --kai-bg: #f4f6f9;
+}
+
+body.kai-admin-layout {
+    background: var(--kai-bg);
+}
+
+.kai-admin-layout .main-header,
+.kai-admin-layout .content-wrapper,
+.kai-admin-layout .main-footer {
+    margin-left: 0 !important;
+}
+
+.kai-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1035;
+    min-height: 64px;
+    padding: 0.5rem 0;
+    background-color: var(--kai-navy) !important;
+    border-bottom: 3px solid var(--kai-orange) !important;
+}
+
+.kai-nav-container {
+    padding: 0 24px;
+    gap: 12px;
+}
+
+.kai-brand {
+    display: flex;
+    align-items: center;
+    margin-right: 12px;
+    padding: 0;
+    gap: 10px;
+}
+
+.kai-brand img {
+    height: 38px;
+    width: auto;
+    object-fit: contain;
+}
+
+.kai-menu {
+    gap: 3px;
+}
+
+.kai-navbar .nav-link {
+    height: auto;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    border-radius: 0;
+}
+
+.kai-navbar .kai-menu .nav-link {
+    padding: 0.65rem 0.75rem;
+    color: #dbe6f7;
+}
+
+.kai-navbar .kai-menu .nav-link:hover,
+.kai-navbar .kai-menu .nav-link:focus,
+.kai-navbar .kai-menu .nav-link.active {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.14);
+    text-decoration: none;
+}
+
+.kai-navbar .kai-menu .nav-link.active {
+    box-shadow: inset 0 -2px 0 var(--kai-orange);
+}
+
+.kai-navbar .dropdown-menu {
+    border: 1px solid #d2d6de;
+    border-radius: 0;
+    padding: 0;
+    margin-top: 0;
+    min-width: 230px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    max-height: min(70vh, 640px);
+    overflow-y: auto;
+}
+
+.kai-navbar .dropdown-item {
+    padding: 0.55rem 0.9rem;
+    border-radius: 0;
+    font-size: 0.875rem;
+    color: #444;
+    border-bottom: 1px solid #f4f4f4;
+}
+
+.kai-navbar .dropdown-item:last-child {
+    border-bottom: 0;
+}
+
+.kai-navbar .dropdown-item:hover,
+.kai-navbar .dropdown-item:focus {
+    background: #eef2f8;
+    color: var(--kai-navy);
+}
+
+.kai-navbar .dropdown-item i {
+    width: 18px;
+    text-align: center;
+}
+
+.kai-navbar .dropdown-item.active,
+.kai-navbar .dropdown-item.active:hover,
+.kai-navbar .dropdown-item.active:focus {
+    background: var(--kai-orange);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.kai-navbar .dropdown-header {
+    border-radius: 0;
+    padding: 0.55rem 0.9rem;
+    background: #f9fafc;
+    border-bottom: 1px solid #d2d6de;
+    font-weight: 600;
+    color: #444;
+}
+
+.kai-navbar .dropdown-divider {
+    margin: 0;
+    border-top: 1px solid #d2d6de;
+}
+
+.kai-account {
+    flex-shrink: 0;
+    gap: 8px;
+}
+
+.kai-account-toggle {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #fff !important;
+}
+
+.kai-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: #e7eef6;
+}
+
+.kai-avatar-placeholder {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--kai-navy);
+}
+
+.kai-account-name {
+    max-width: 160px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: left;
+}
+
+.kai-account-name small {
+    display: block;
+    text-transform: uppercase;
+    font-size: 0.65rem;
+    letter-spacing: 0.06em;
+    color: #ffd3b6;
+}
+
+.kai-admin-layout .content-wrapper {
+    background: var(--kai-bg);
+    padding: 8px 0 24px;
+    min-height: calc(100vh - 122px) !important;
+}
+
+.kai-admin-layout .content-header {
+    padding: 20px 0 16px;
+}
+
+.kai-admin-layout .content-header h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--kai-navy-dark);
+}
+
+.kai-admin-layout .content-wrapper > .content-header > .container-fluid,
+.kai-admin-layout .content-wrapper > .content > .container-fluid {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding-left: 36px;
+    padding-right: 36px;
+}
+
+.kai-admin-layout .card {
+    border-radius: 8px;
+}
+
+.kai-admin-layout .btn,
+.kai-admin-layout .btn-sm,
+.kai-admin-layout .btn-lg,
+.kai-admin-layout .btn-group > .btn {
+    border-radius: 0;
+}
+
+.btn-kai-primary {
+    background-color: var(--kai-navy);
+    border-color: var(--kai-navy);
+    color: #fff;
+}
+
+.btn-kai-primary:hover {
+    background-color: var(--kai-navy-dark);
+    border-color: var(--kai-navy-dark);
+    color: #fff;
+}
+
+.btn-kai-orange {
+    background-color: var(--kai-orange);
+    border-color: var(--kai-orange);
+    color: #fff;
+}
+
+.btn-kai-orange:hover {
+    background-color: var(--kai-orange-hover);
+    border-color: var(--kai-orange-hover);
+    color: #fff;
+}
+
+.bg-kai-navy {
+    background-color: var(--kai-navy) !important;
+    color: #fff !important;
+}
+
+.bg-kai-orange {
+    background-color: var(--kai-orange) !important;
+    color: #fff !important;
+}
+
+.kai-admin-layout .modal-content,
+.kai-admin-layout .modal-header,
+.kai-admin-layout .modal-footer {
+    border-radius: 0;
+}
+
+.kai-admin-layout .main-footer {
+    padding: 16px 36px;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 991.98px) {
+    .kai-admin-layout .content-wrapper > .content-header > .container-fluid,
+    .kai-admin-layout .content-wrapper > .content > .container-fluid {
+        padding-left: 32px;
+        padding-right: 32px;
+    }
+
+    .kai-admin-layout .main-footer {
+        padding: 16px 32px;
+    }
+}
+
+@media (max-width: 1199.98px) {
+    .kai-nav-container {
+        flex-wrap: wrap;
+    }
+
+    .kai-navbar .navbar-toggler {
+        order: 2;
+    }
+
+    .kai-navbar .kai-account {
+        order: 1;
+        margin-left: auto;
+    }
+
+    .kai-navbar .navbar-collapse {
+        order: 3;
+        flex-basis: 100%;
+    }
+
+    .kai-menu {
+        padding-top: 12px;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        margin-top: 8px;
+        max-height: 65vh;
+        overflow-y: auto;
+    }
+
+    .kai-navbar .kai-menu .nav-link {
+        width: 100%;
+        text-align: left;
+    }
+
+    .kai-navbar .kai-menu .dropdown-menu {
+        position: static;
+        float: none;
+        max-height: none;
+        margin: 4px 0 8px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .kai-nav-container {
+        padding: 0 16px;
+        gap: 8px;
+    }
+
+    .kai-brand img {
+        height: 32px;
+    }
+
+    .kai-brand {
+        margin-right: 0;
+    }
+
+    .kai-account-name {
+        display: none;
+    }
+
+    .kai-account {
+        gap: 0;
+    }
+
+    .kai-navbar .kai-account .nav-link {
+        padding-left: 0.4rem;
+        padding-right: 0.4rem;
+    }
+
+    .kai-navbar .kai-account .dropdown-menu {
+        position: fixed;
+        top: 64px;
+        right: 12px;
+        left: auto;
+        max-width: calc(100vw - 24px);
+    }
+
+    .kai-admin-layout .content-wrapper > .content-header > .container-fluid,
+    .kai-admin-layout .content-wrapper > .content > .container-fluid {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .kai-admin-layout .content-header h1 {
+        font-size: 1.35rem;
+    }
+
+    .kai-admin-layout .main-footer {
+        padding: 16px;
+    }
+}
+
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+    .kai-account-name {
+        display: none;
+    }
+
+    .kai-nav-container {
+        gap: 8px;
+    }
+}
+
+@media print {
+    .kai-admin-layout .kai-navbar {
+        display: none !important;
+    }
+
+    .kai-admin-layout .content-wrapper {
+        min-height: 0 !important;
+        padding: 0;
+    }
+}

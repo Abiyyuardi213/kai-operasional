@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" width="220" height="48">
   <rect x="2" y="6" width="44" height="36" rx="6" fill="#F37021"/>
   <path d="M12 31 L20 15 L28 15 L20 31 Z" fill="#FFFFFF"/>
-  <path d="M24 31 L32 15 L38 15 L30 31 Z" fill="#0B2E6F"/>
+  <path d="M24 31 L32 15 L38 15 L30 31 Z" fill="#001F3F"/>
   <text x="56" y="25" font-family="Source Sans Pro, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" letter-spacing="0.5">KAI OPERASIONAL</text>
   <text x="56" y="39" font-family="Source Sans Pro, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#FFD3B6" letter-spacing="1.1">MONITORING GAPEKA</text>
 </svg>

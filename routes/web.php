@@ -1,7 +1,16 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DaopLintasController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\GapekaController;
+use App\Http\Controllers\GapekaImportController;
+use App\Http\Controllers\MonitoringController;
+use App\Http\Controllers\ReportController;
+use App\Http\Controllers\RoleController;
+use App\Http\Controllers\StationController;
+use App\Http\Controllers\UserController;
+use App\Http\Middleware\EnsureAdminPanelRole;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -20,19 +29,59 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    // Placeholder routes for operational modules (ready to be replaced per sprint)
-    Route::get('/master/daop-lintas', fn () => app(DashboardController::class)->moduleStub(request(), 'Master Daop & Lintas'))->name('master.daop-lintas');
-    Route::get('/master/stasiun', fn () => app(DashboardController::class)->moduleStub(request(), 'Master Stasiun'))->name('master.stasiun');
-    Route::get('/master/gapeka', fn () => app(DashboardController::class)->moduleStub(request(), 'Master GAPEKA & Jadwal KA'))->name('master.gapeka');
-    Route::get('/master/gapeka-import', fn () => app(DashboardController::class)->moduleStub(request(), 'Import Data GAPEKA DJKA'))->name('master.gapeka-import');
+    // Master Prasarana (Daop, Lintas, Stasiun)
+    Route::prefix('master')->name('master.')->group(function () {
+        Route::get('daop-lintas', [DaopLintasController::class, 'index'])->name('daop-lintas');
+        Route::post('daop', [DaopLintasController::class, 'storeDaop'])->name('daop.store');
+        Route::put('daop/{daop}', [DaopLintasController::class, 'updateDaop'])->name('daop.update');
+        Route::delete('daop/{daop}', [DaopLintasController::class, 'destroyDaop'])->name('daop.destroy');
 
-    Route::get('/monitoring/live-board', fn () => app(DashboardController::class)->moduleStub(request(), 'Live Running Board KA'))->name('monitoring.live-board');
-    Route::get('/monitoring/grafik-gapeka', fn () => app(DashboardController::class)->moduleStub(request(), 'Grafik GAPEKA (Plan vs Actual)'))->name('monitoring.grafik-gapeka');
-    Route::get('/monitoring/realisasi-ppka', fn () => app(DashboardController::class)->moduleStub(request(), 'Input Realisasi PPKA'))->name('monitoring.realisasi-ppka');
+        Route::post('lintas', [DaopLintasController::class, 'storeLintas'])->name('lintas.store');
+        Route::put('lintas/{lintas}', [DaopLintasController::class, 'updateLintas'])->name('lintas.update');
+        Route::delete('lintas/{lintas}', [DaopLintasController::class, 'destroyLintas'])->name('lintas.destroy');
 
-    Route::get('/laporan/gangguan', fn () => app(DashboardController::class)->moduleStub(request(), 'Log Gangguan & Andil Keterlambatan'))->name('laporan.gangguan');
-    Route::get('/laporan/otp', fn () => app(DashboardController::class)->moduleStub(request(), 'Laporan On Time Performance (OTP)'))->name('laporan.otp');
+        Route::get('stasiun', [StationController::class, 'index'])->name('stasiun');
+        Route::get('stasiun/create', [StationController::class, 'create'])->name('stasiun.create');
+        Route::post('stasiun', [StationController::class, 'store'])->name('stasiun.store');
+        Route::get('stasiun/{station}', [StationController::class, 'show'])->name('stasiun.show');
+        Route::get('stasiun/{station}/edit', [StationController::class, 'edit'])->name('stasiun.edit');
+        Route::put('stasiun/{station}', [StationController::class, 'update'])->name('stasiun.update');
+        Route::delete('stasiun/{station}', [StationController::class, 'destroy'])->name('stasiun.destroy');
 
-    Route::get('/admin/users', fn () => app(DashboardController::class)->moduleStub(request(), 'Manajemen Pengguna'))->name('admin.users');
-    Route::get('/admin/roles', fn () => app(DashboardController::class)->moduleStub(request(), 'Manajemen Peran'))->name('admin.roles');
+        Route::get('gapeka', [GapekaController::class, 'index'])->name('gapeka');
+        Route::get('gapeka/trains/{train}', [GapekaController::class, 'show'])->name('gapeka.show');
+        Route::patch('gapeka/versions/{version}/activate', [GapekaController::class, 'activateVersion'])->name('gapeka.activate');
+
+        Route::get('gapeka-import', [GapekaImportController::class, 'index'])->name('gapeka-import');
+        Route::post('gapeka-import', [GapekaImportController::class, 'store'])->name('gapeka-import.store');
+    });
+
+    // Monitoring & Tracking Pergerakan KA
+    Route::prefix('monitoring')->name('monitoring.')->group(function () {
+        Route::get('live-board', [MonitoringController::class, 'liveBoard'])->name('live-board');
+        Route::get('grafik-gapeka', [MonitoringController::class, 'grafikGapeka'])->name('grafik-gapeka');
+        Route::get('peta-interaktif', [MonitoringController::class, 'petaInteraktif'])->name('peta-interaktif');
+        Route::get('peta-interaktif/trains', [MonitoringController::class, 'petaTrainsApi'])->name('peta-interaktif.trains');
+        Route::get('realisasi-ppka', [MonitoringController::class, 'realisasiPpka'])->name('realisasi-ppka');
+        Route::post('realisasi-ppka', [MonitoringController::class, 'storeRealization'])->name('realisasi-ppka.store');
+    });
+
+    // Gangguan & Pelaporan OTP
+    Route::prefix('laporan')->name('laporan.')->group(function () {
+        Route::get('gangguan', [ReportController::class, 'incidents'])->name('gangguan');
+        Route::post('gangguan', [ReportController::class, 'storeIncident'])->name('gangguan.store');
+        Route::patch('gangguan/{incident}/resolve', [ReportController::class, 'resolveIncident'])->name('gangguan.resolve');
+        Route::delete('gangguan/{incident}', [ReportController::class, 'destroyIncident'])->name('gangguan.destroy');
+
+        Route::get('otp', [ReportController::class, 'otp'])->name('otp');
+        Route::get('otp/export', [ReportController::class, 'exportOtpCsv'])->name('otp.export');
+    });
+
+    Route::middleware(EnsureAdminPanelRole::class)->prefix('admin')->name('admin.')->group(function () {
+        Route::patch('roles/{role}/toggle-status', [RoleController::class, 'toggleStatus'])->name('roles.toggle-status');
+        Route::resource('roles', RoleController::class);
+
+        Route::patch('users/{user}/toggle-status', [UserController::class, 'toggleStatus'])->name('users.toggle-status');
+        Route::resource('users', UserController::class);
+    });
 });

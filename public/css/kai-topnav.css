@@ -1,7 +1,7 @@
 /* Shared shell for authenticated KAI Operasional pages, adapted from gfi-hris AdminLTE top-nav */
 :root {
-    --kai-navy: #0b2e6f;
-    --kai-navy-dark: #071f4d;
+    --kai-navy: #001f3f;
+    --kai-navy-dark: #00152b;
     --kai-orange: #f37021;
     --kai-orange-hover: #d95c14;
     --kai-bg: #f4f6f9;
@@ -35,15 +35,36 @@ body.kai-admin-layout {
 .kai-brand {
     display: flex;
     align-items: center;
-    margin-right: 12px;
+    margin-right: 14px;
     padding: 0;
     gap: 10px;
+    text-decoration: none;
 }
 
 .kai-brand img {
-    height: 38px;
+    height: 36px;
     width: auto;
     object-fit: contain;
+}
+
+.kai-brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+}
+
+.kai-brand-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.03em;
+}
+
+.kai-brand-subtitle {
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: #ffd3b6;
+    letter-spacing: 0.07em;
 }
 
 .kai-menu {

@@ -20,30 +20,43 @@ class RoleUserSeeder extends Seeder
                 'display_name' => 'Super Admin',
                 'description' => 'Akses penuh seluruh modul sistem operasional KAI.',
                 'is_admin_panel' => true,
+                'is_active' => true,
+                'permissions' => array_keys(Role::AVAILABLE_PERMISSIONS),
             ],
             [
                 'role_name' => 'pusat_operasi',
                 'display_name' => 'Pusat Operasi',
                 'description' => 'Pengendali dan monitoring operasi KA seluruh Daop Jawa.',
                 'is_admin_panel' => true,
+                'is_active' => true,
+                'permissions' => [
+                    'master.view', 'master.manage', 'gapeka.import',
+                    'monitoring.view', 'gangguan.manage', 'laporan.view', 'admin.users',
+                ],
             ],
             [
                 'role_name' => 'pengendali_daop',
                 'display_name' => 'Pengendali Daop',
                 'description' => 'Pengendali operasi dan keterlambatan pada Daop terkait.',
                 'is_admin_panel' => false,
+                'is_active' => true,
+                'permissions' => ['master.view', 'monitoring.view', 'gangguan.manage', 'laporan.view'],
             ],
             [
                 'role_name' => 'ppka',
                 'display_name' => 'PPKA Stasiun',
                 'description' => 'Input realisasi kedatangan dan keberangkatan KA di stasiun.',
                 'is_admin_panel' => false,
+                'is_active' => true,
+                'permissions' => ['monitoring.view', 'realisasi.input'],
             ],
             [
                 'role_name' => 'viewer',
                 'display_name' => 'Eksekutif / Viewer',
                 'description' => 'Akses baca dashboard monitoring dan laporan OTP.',
                 'is_admin_panel' => false,
+                'is_active' => true,
+                'permissions' => ['master.view', 'monitoring.view', 'laporan.view'],
             ],
         ];
 

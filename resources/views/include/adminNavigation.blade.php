@@ -6,10 +6,10 @@
             'icon' => 'fas fa-database',
             'visible' => true,
             'items' => [
-                ['route' => 'master.daop-lintas', 'label' => 'Master Daop & Lintas', 'icon' => 'fas fa-route', 'active' => request()->routeIs('master.daop-lintas')],
-                ['route' => 'master.stasiun', 'label' => 'Master Stasiun', 'icon' => 'fas fa-building', 'active' => request()->routeIs('master.stasiun')],
-                ['route' => 'master.gapeka', 'label' => 'Master KA & Jadwal GAPEKA', 'icon' => 'fas fa-train', 'active' => request()->routeIs('master.gapeka')],
-                ['route' => 'master.gapeka-import', 'label' => 'Import GAPEKA DJKA', 'icon' => 'fas fa-file-import', 'active' => request()->routeIs('master.gapeka-import')],
+                ['route' => 'master.daop-lintas', 'label' => 'Master Daop & Lintas', 'icon' => 'fas fa-route', 'active' => request()->routeIs('master.daop-lintas', 'master.daop.*', 'master.lintas.*')],
+                ['route' => 'master.stasiun', 'label' => 'Master Stasiun', 'icon' => 'fas fa-building', 'active' => request()->routeIs('master.stasiun', 'master.stasiun.*')],
+                ['route' => 'master.gapeka', 'label' => 'Master KA & Jadwal GAPEKA', 'icon' => 'fas fa-train', 'active' => request()->routeIs('master.gapeka', 'master.gapeka.show')],
+                ['route' => 'master.gapeka-import', 'label' => 'Import GAPEKA DJKA', 'icon' => 'fas fa-file-import', 'active' => request()->routeIs('master.gapeka-import', 'master.gapeka-import.*')],
             ],
         ],
         [
@@ -18,6 +18,7 @@
             'visible' => true,
             'items' => [
                 ['route' => 'monitoring.live-board', 'label' => 'Live Running Board', 'icon' => 'fas fa-tv', 'active' => request()->routeIs('monitoring.live-board')],
+                ['route' => 'monitoring.peta-interaktif', 'label' => 'Peta Interaktif Jalur KA', 'icon' => 'fas fa-map-marked-alt', 'active' => request()->routeIs('monitoring.peta-interaktif')],
                 ['route' => 'monitoring.grafik-gapeka', 'label' => 'Grafik GAPEKA (Plan vs Actual)', 'icon' => 'fas fa-chart-line', 'active' => request()->routeIs('monitoring.grafik-gapeka')],
                 ['route' => 'monitoring.realisasi-ppka', 'label' => 'Input Realisasi PPKA', 'icon' => 'fas fa-edit', 'active' => request()->routeIs('monitoring.realisasi-ppka')],
             ],
@@ -36,8 +37,8 @@
             'icon' => 'fas fa-users-cog',
             'visible' => $isAdminPanel,
             'items' => [
-                ['route' => 'admin.users', 'label' => 'Manajemen Pengguna', 'icon' => 'fas fa-users', 'active' => request()->routeIs('admin.users')],
-                ['route' => 'admin.roles', 'label' => 'Manajemen Peran', 'icon' => 'fas fa-user-shield', 'active' => request()->routeIs('admin.roles')],
+                ['route' => 'admin.users.index', 'label' => 'Manajemen Pengguna', 'icon' => 'fas fa-users', 'active' => request()->routeIs('admin.users.*')],
+                ['route' => 'admin.roles.index', 'label' => 'Manajemen Peran', 'icon' => 'fas fa-user-shield', 'active' => request()->routeIs('admin.roles.*')],
             ],
         ],
     ];

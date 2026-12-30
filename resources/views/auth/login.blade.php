@@ -24,7 +24,7 @@
 
         .left-side {
             flex: 1;
-            background: linear-gradient(145deg, #0b2e6f 0%, #071f4d 65%, #f37021 150%);
+            background: linear-gradient(145deg, #001f3f 0%, #00152b 65%, #f37021 150%);
             color: #ffffff;
             display: flex;
             flex-direction: column;
@@ -58,29 +58,29 @@
         }
 
         .btn-kai-login {
-            background-color: #0b2e6f;
-            border-color: #0b2e6f;
+            background-color: #001f3f;
+            border-color: #001f3f;
             color: #fff;
             border-radius: 0;
             font-weight: 600;
         }
 
         .btn-kai-login:hover {
-            background-color: #071f4d;
-            border-color: #071f4d;
+            background-color: #00152b;
+            border-color: #00152b;
             color: #fff;
         }
 
         .kai-accent-bar {
             height: 4px;
-            background: linear-gradient(90deg, #0b2e6f 0%, #f37021 100%);
+            background: linear-gradient(90deg, #001f3f 0%, #f37021 100%);
         }
 
         .footer-transparan {
             position: fixed;
             right: 12px;
             bottom: 12px;
-            background: rgba(11, 46, 111, 0.85);
+            background: rgba(0, 31, 63, 0.85);
             color: #fff;
             padding: 6px 12px;
             border-radius: 4px;
@@ -111,9 +111,13 @@
 
             <div class="col-md-6 p-4 p-md-5">
                 <div class="text-center mb-3">
-                    <div class="d-inline-flex align-items-center justify-content-center px-3 py-2 rounded"
-                        style="background: #0b2e6f;">
-                        <img src="{{ asset('images/kai-ops-logo.svg') }}" alt="Logo KAI Operasional" style="height: 40px;">
+                    <div class="d-inline-flex align-items-center justify-content-center px-3 py-2 rounded text-left"
+                        style="background: #001f3f; gap: 10px;">
+                        <img src="{{ asset('images/logo_second.png') }}" alt="Logo PT KAI" style="height: 36px; width: auto;">
+                        <div style="line-height: 1.15;">
+                            <div style="font-size: 0.9rem; font-weight: 700; color: #fff; letter-spacing: 0.03em;">SISTEM OPERASIONAL PT. KAI</div>
+                            <div style="font-size: 0.65rem; font-weight: 600; color: #ffd3b6; letter-spacing: 0.07em;">PUSAT SISTEM INFORMASI OPERASI</div>
+                        </div>
                     </div>
                 </div>
 

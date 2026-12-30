@@ -1,7 +1,11 @@
-<nav class="main-header navbar navbar-expand-xl navbar-dark border-bottom-0 shadow-sm kai-navbar" aria-label="Navigasi utama KAI Operasional">
+<nav class="main-header navbar navbar-expand-xl navbar-dark navbar-navy border-bottom-0 shadow-sm kai-navbar" aria-label="Navigasi utama KAI Operasional">
     <div class="container-fluid kai-nav-container">
         <a class="navbar-brand kai-brand" href="{{ route('dashboard') }}">
-            <img src="{{ asset('images/kai-ops-logo.svg') }}" alt="PT KAI Operasional">
+            <img src="{{ asset('images/logo_second.png') }}" alt="Logo PT KAI">
+            <span class="kai-brand-text">
+                <span class="kai-brand-title">SISTEM OPERASIONAL PT. KAI</span>
+                <span class="kai-brand-subtitle">PUSAT SISTEM INFORMASI OPERASI</span>
+            </span>
         </a>
 
         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#kaiMainMenu"
